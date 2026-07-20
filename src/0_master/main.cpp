@@ -16,9 +16,21 @@ struct CmdVel {
 
 CmdVel velocity;
 
-const int MAX_ARM_SPEED = 255;  
-const int MAX_BOX_SPEED = 255;  
-const int MAX_LIFT_SPEED = 255;
+const int ARM_SP_N = 255;
+const int ARM_SP_SL = 120;
+const int ARM_SP_VSL = 80;
+
+const int BOX_SP_N = 255;
+const int BOX_SP_SL = 120;
+const int BOX_SP_VSL = 80;
+
+const int LIFT_SP_N = 255;
+const int LIFT_SP_SL = 120;
+const int LIFT_SP_VSL = 80;
+
+const float wheel_SP_N = 1.000;
+const float wheel_SP_SL = 0.600;
+const float wheel_SP_VSL = 0.300;
 
 int16_t master_lift_pwm = 0;
 int16_t master_arm_pwm = 0;
@@ -38,26 +50,39 @@ unsigned long prev_wheel_send_time = 0;
 
 void updateControl(){
     if (ps5.isConnected()){
-        float speed = 1.0;
+        int arm_speed;
+        int box_speed;
+        int lift_speed;
+        float wheel_speed;
 
         if (ps5.L2()) {
-            speed = 0.3; 
+            wheel_speed = wheel_SP_VSL;
+            arm_speed = ARM_SP_VSL;
+            box_speed = BOX_SP_VSL;
+            lift_speed = LIFT_SP_VSL;
         } else if (ps5.R2()) {
-            speed = 0.6; 
+            wheel_speed = wheel_SP_SL;
+            arm_speed = ARM_SP_SL;
+            box_speed = BOX_SP_SL;
+            lift_speed = LIFT_SP_SL;
+        } else {
+            wheel_speed = wheel_SP_N;
+            arm_speed = ARM_SP_N;
+            box_speed = BOX_SP_N;
+            lift_speed = LIFT_SP_N;
         }
 
-        float current_wheel_speed = 1.000 * speed;
         float x = 0.000;
         float y = 0.000;
         float w = 0.000;
 
-        if (ps5.Up())    x += current_wheel_speed;
-        if (ps5.Down())  x -= current_wheel_speed;
-        if (ps5.Right()) y += current_wheel_speed;
-        if (ps5.Left())  y -= current_wheel_speed;
+        if (ps5.Up())    x += wheel_speed;
+        if (ps5.Down())  x -= wheel_speed;
+        if (ps5.Right()) y += wheel_speed;
+        if (ps5.Left())  y -= wheel_speed;
 
-        if (ps5.R1()) w += current_wheel_speed;
-        if (ps5.L1()) w -= current_wheel_speed;
+        if (ps5.R1()) w += wheel_speed;
+        if (ps5.L1()) w -= wheel_speed;
 
         velocity.valX = x;
         velocity.valY = y;
@@ -70,17 +95,13 @@ void updateControl(){
         if (abs(left_y) < 15) left_y = 0;
         if (abs(right_y) < 15) right_y = 0;
 
-        int current_arm_speed = MAX_ARM_SPEED * speed;
-        int current_box_speed = MAX_BOX_SPEED * speed;
-        int current_lift_speed = MAX_LIFT_SPEED * speed;
-
-        master_arm_pwm = map(left_y, -128, 127, -current_arm_speed, current_arm_speed);
+        master_arm_pwm = map(left_y, -128, 127, -arm_speed, arm_speed);
 
         if (is_touchpad_pressed) {
-            master_lift_pwm = map(right_y, -128, 127, -current_lift_speed, current_lift_speed);
+            master_lift_pwm = map(right_y, -128, 127, -lift_speed, lift_speed);
             master_box_pwm = 0; 
         } else {
-            master_box_pwm = map(right_y, -128, 127, -current_box_speed, current_box_speed);
+            master_box_pwm = map(right_y, -128, 127, -box_speed, box_speed);
             master_lift_pwm = 0;
         }
         
