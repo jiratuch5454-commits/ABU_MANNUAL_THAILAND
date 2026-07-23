@@ -177,7 +177,7 @@ void updateControl(){
 
 void digitalControl(){
     if (joyInput.wasPressed(PS5Input::Cross)) {
-        relay1.toggle();
+        relay3.toggle();
     } 
     
     if (joyInput.wasPressed(PS5Input::Square)) {
@@ -185,7 +185,7 @@ void digitalControl(){
     }
 
     if (joyInput.wasPressed(PS5Input::Triangle)) {
-        relay3.toggle();
+        relay5.toggle();
     } 
 
     if (joyInput.wasPressed(PS5Input::Circle)) {
@@ -193,7 +193,7 @@ void digitalControl(){
     } 
     
     if (joyInput.wasPressed(PS5Input::Share)) {
-        relay5.toggle();
+        relay1.toggle();
     }
 
     if (joyInput.wasPressed(PS5Input::Options)) {
