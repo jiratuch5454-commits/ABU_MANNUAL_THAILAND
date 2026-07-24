@@ -47,18 +47,18 @@
 
 #define stepDelay 10
 
-#define FL_K_P 1.0
+#define FL_K_P 0.8
 #define FL_K_I 0.00
-#define FL_K_D 0.05
+#define FL_K_D 0.25
 
-#define FR_K_P 1.0
+#define FR_K_P 0.8
 #define FR_K_I 0.00
 #define FR_K_D 0.05
 
-#define RL_K_P 1.0
+#define RL_K_P 0.8
 #define RL_K_I 0.00
 #define RL_K_D 0.05
 
-#define RR_K_P 1.0
+#define RR_K_P 0.8
 #define RR_K_I 0.00
 #define RR_K_D 0.05

@@ -72,9 +72,9 @@ struct CmdVel {
 
 CmdVel velocity;
 
-const int ARM_Normal = 255;
-const int ARM_Slow = 120;
-const int ARM_SuperSlow = 80;
+const int ARM_Normal = 200;
+const int ARM_Slow = 85;
+const int ARM_SuperSlow = 60;
 
 const int BOX_Normal = 255;
 const int BOX_Slow = 120;
@@ -93,19 +93,19 @@ bool g_liftMode = false;
 const int STICK_DEADZONE = 10;
 
 //----------------------------------------
-const float wheel_Walk_Normal = 1.800;
+const float wheel_Walk_Normal = 3.0;
 const float wheel_Walk_Slow = 0.700;
 const float wheel_Walk_SuperSlow = 0.300;
 
-const float wheel_Slide_Normal = 1.800;
+const float wheel_Slide_Normal = 3.000;
 const float wheel_Slide_Slow = 0.700;
 const float wheel_Slide_SuperSlow = 0.300;
 
-const float wheel_Turn_Normal = 4.000;
+const float wheel_Turn_Normal = 5.000;
 const float wheel_Turn_Slow = 2.000;
 const float wheel_Turn_SuperSlow = 0.800;
 
-const float YAW_LOCK_KP = 6.0;
+const float YAW_LOCK_KP = 10.0;
 
 Relay relay1(Relay1);
 Relay relay2(Relay2);
@@ -153,7 +153,7 @@ void updateControl(){
 
         if (manualTurn) {
             g_targetYawDeg = _imuYaw;
-        } else if (x != 0.000 || y != 0.000) {
+        } else if (x != 0.01 || y != 0.01) {
             float yawErrorDeg = wrapAngle180(g_targetYawDeg - _imuYaw);
             // omega ที่ส่งให้ wheel slave เป็นหน่วย rad/s (ตาม Kinematics::calculateRPM)
             // ต้องแปลง yawError จากองศาเป็นเรเดียนก่อนคูณ Kp มิฉะนั้น error องศาเดียว
@@ -193,11 +193,11 @@ void digitalControl(){
     } 
     
     if (joyInput.wasPressed(PS5Input::Share)) {
-        relay1.toggle();
+        relay6.toggle();
     }
 
     if (joyInput.wasPressed(PS5Input::Options)) {
-        relay6.toggle();
+        relay1.toggle();
     }
 
     if (joyInput.isPressed(PS5Input::Touchpad)) {
